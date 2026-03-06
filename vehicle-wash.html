@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaShine – Premium Vehicle Washing</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --blue: #0ea5e9;
+  --blue-dark: #0369a1;
+  --cyan: #22d3ee;
+  --navy: #0a1628;
+  --navy2: #0f2040;
+  --card: #0d1f3c;
+  --card2: #122448;
+  --text: #e2eaf4;
+  --muted: #7fa3cc;
+  --accent: #f59e0b;
+  --white: #ffffff;
+  --green: #10b981;
+  --radius: 16px;
+  --shadow: 0 8px 40px rgba(14,165,233,0.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--navy);color:var(--text);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--navy);}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:4px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;background:rgba(10,22,40,0.85);backdrop-filter:blur(18px);border-bottom:1px solid rgba(14,165,233,0.12);transition:all .3s;}
+nav.scrolled{background:rgba(10,22,40,0.97);}
+.nav-logo{font-family:'Bebas Neue',cursive;font-size:2rem;letter-spacing:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:.95rem;font-weight:500;color:var(--muted);transition:.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--cyan);transition:.3s;}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;padding:.55rem 1.4rem;border-radius:50px;font-weight:600;font-size:.9rem;transition:.3s;border:none;cursor:pointer;}
+.nav-cta:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(14,165,233,0.5);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);transition:.3s;}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh;padding-top:70px;}
+.page.active{display:block;}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:0 5%;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%, rgba(14,165,233,0.18) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(34,211,238,0.12) 0%, transparent 50%), var(--navy);}
+.hero-particles{position:absolute;inset:0;overflow:hidden;}
+.particle{position:absolute;border-radius:50%;animation:float linear infinite;}
+@keyframes float{0%{transform:translateY(100vh) rotate(0);opacity:0;}10%{opacity:.7;}90%{opacity:.7;}100%{transform:translateY(-100px) rotate(720deg);opacity:0;}}
+.car-anim{position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(0deg,rgba(14,165,233,0.08),transparent);}
+.hero-content{position:relative;z-index:2;max-width:780px;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(14,165,233,0.15);border:1px solid rgba(14,165,233,0.3);padding:.4rem 1.2rem;border-radius:50px;font-size:.85rem;font-weight:500;color:var(--cyan);margin-bottom:1.5rem;animation:fadeDown .8s ease both;}
+.hero h1{font-family:'Bebas Neue',cursive;font-size:clamp(3.5rem,9vw,7rem);line-height:.95;letter-spacing:2px;margin-bottom:1.5rem;animation:fadeDown .8s .1s ease both;}
+.hero h1 span{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:540px;margin:0 auto 2.5rem;animation:fadeDown .8s .2s ease both;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeDown .8s .3s ease both;}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;padding:.8rem 2.2rem;border-radius:50px;font-weight:700;font-size:1rem;border:none;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:.5rem;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(14,165,233,0.4);}
+.btn-outline{background:transparent;color:var(--cyan);padding:.8rem 2.2rem;border-radius:50px;font-weight:700;font-size:1rem;border:2px solid rgba(14,165,233,0.5);cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:.5rem;}
+.btn-outline:hover{background:rgba(14,165,233,0.1);transform:translateY(-3px);}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;animation:fadeDown .8s .4s ease both;}
+.stat h3{font-family:'Bebas Neue',cursive;font-size:2.5rem;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat p{font-size:.85rem;color:var(--muted);}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION COMMONS */
+section{padding:5rem 5%;}
+.section-tag{display:inline-block;background:rgba(14,165,233,0.15);border:1px solid rgba(14,165,233,0.3);color:var(--cyan);font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:.3rem 1rem;border-radius:50px;margin-bottom:1rem;}
+.section-title{font-family:'Bebas Neue',cursive;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:1px;margin-bottom:.5rem;}
+.section-sub{color:var(--muted);font-size:1rem;max-width:520px;}
+
+/* SERVICES STRIP */
+.services-strip{background:var(--navy2);padding:3rem 5%;display:flex;gap:1.5rem;overflow-x:auto;scrollbar-width:none;}
+.services-strip::-webkit-scrollbar{display:none;}
+.strip-card{flex:0 0 auto;background:var(--card);border:1px solid rgba(14,165,233,0.12);border-radius:var(--radius);padding:1.5rem 2rem;text-align:center;min-width:160px;transition:.3s;cursor:pointer;}
+.strip-card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:var(--shadow);}
+.strip-card i{font-size:2rem;background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.7rem;}
+.strip-card h4{font-size:.9rem;font-weight:600;}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem;}
+.feature-card{background:var(--card);border:1px solid rgba(14,165,233,0.1);border-radius:var(--radius);padding:2rem;transition:.3s;position:relative;overflow:hidden;}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transition:.3s;transform-origin:left;}
+.feature-card:hover::before{transform:scaleX(1);}
+.feature-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.feature-icon{width:56px;height:56px;background:linear-gradient(135deg,rgba(14,165,233,0.2),rgba(34,211,238,0.2));border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;font-size:1.5rem;color:var(--cyan);}
+.feature-card h3{font-size:1.15rem;font-weight:700;margin-bottom:.5rem;}
+.feature-card p{font-size:.9rem;color:var(--muted);line-height:1.6;}
+
+/* TESTIMONIALS */
+.testimonials-bg{background:var(--navy2);}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem;}
+.review-card{background:var(--card);border:1px solid rgba(14,165,233,0.1);border-radius:var(--radius);padding:1.8rem;transition:.3s;}
+.review-card:hover{border-color:var(--blue);transform:translateY(-4px);}
+.stars{color:var(--accent);margin-bottom:1rem;font-size:1rem;}
+.review-card p{font-size:.95rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem;}
+.reviewer{display:flex;align-items:center;gap:.8rem;}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:1rem;}
+.reviewer-info h5{font-weight:600;font-size:.9rem;}
+.reviewer-info span{font-size:.8rem;color:var(--muted);}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--blue-dark),var(--navy2));border-top:1px solid rgba(14,165,233,0.2);border-bottom:1px solid rgba(14,165,233,0.2);padding:4rem 5%;text-align:center;}
+.cta-section h2{font-family:'Bebas Neue',cursive;font-size:clamp(2rem,5vw,3.5rem);margin-bottom:1rem;}
+.cta-section p{color:var(--muted);margin-bottom:2rem;font-size:1.05rem;}
+
+/* ABOUT PAGE */
+.about-hero{background:radial-gradient(ellipse at 50% 0%,rgba(14,165,233,0.2),transparent 60%);padding:4rem 5% 2rem;text-align:center;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding:3rem 5%;}
+.about-img-mock{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid rgba(14,165,233,0.2);border-radius:var(--radius);height:350px;display:flex;align-items:center;justify-content:center;font-size:6rem;position:relative;overflow:hidden;}
+.about-img-mock::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(14,165,233,0.2),transparent);}
+.about-text h2{font-family:'Bebas Neue',cursive;font-size:2.5rem;margin-bottom:1rem;}
+.about-text p{color:var(--muted);line-height:1.8;margin-bottom:1rem;font-size:.97rem;}
+.about-list{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.about-list li{display:flex;align-items:center;gap:.7rem;font-size:.95rem;color:var(--text);}
+.about-list li i{color:var(--cyan);}
+.mission-vision{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:0 5% 3rem;}
+.mv-card{background:var(--card);border:1px solid rgba(14,165,233,0.12);border-radius:var(--radius);padding:2rem;}
+.mv-card h3{font-size:1.3rem;font-weight:700;margin-bottom:.8rem;display:flex;align-items:center;gap:.7rem;}
+.mv-card h3 i{color:var(--cyan);}
+.mv-card p{color:var(--muted);line-height:1.7;font-size:.95rem;}
+.team-section{padding:2rem 5% 4rem;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem;}
+.team-card{background:var(--card);border:1px solid rgba(14,165,233,0.1);border-radius:var(--radius);padding:2rem;text-align:center;transition:.3s;}
+.team-card:hover{transform:translateY(-6px);border-color:var(--blue);}
+.team-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;font-weight:700;}
+.team-card h4{font-weight:700;margin-bottom:.3rem;}
+.team-card p{color:var(--muted);font-size:.85rem;}
+
+/* SERVICES PAGE */
+.services-header{padding:4rem 5% 2rem;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(14,165,233,0.18),transparent 60%);}
+.services-full-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.8rem;padding:2rem 5% 4rem;}
+.service-full-card{background:var(--card);border:1px solid rgba(14,165,233,0.1);border-radius:var(--radius);overflow:hidden;transition:.3s;}
+.service-full-card:hover{transform:translateY(-8px);border-color:var(--blue);box-shadow:var(--shadow);}
+.service-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,var(--card2),var(--navy2));position:relative;}
+.service-img::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--card),transparent 50%);}
+.service-badge{position:absolute;top:12px;right:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .7rem;border-radius:50px;z-index:1;}
+.service-body{padding:1.5rem;}
+.service-body h3{font-size:1.15rem;font-weight:700;margin-bottom:.5rem;}
+.service-body p{color:var(--muted);font-size:.9rem;line-height:1.6;margin-bottom:1rem;}
+.service-meta{display:flex;gap:1rem;margin-bottom:1.2rem;}
+.meta-tag{background:rgba(14,165,233,0.12);color:var(--cyan);font-size:.8rem;padding:.25rem .7rem;border-radius:50px;display:flex;align-items:center;gap:.3rem;}
+.service-price{font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:1rem;}
+.service-price span{font-size:.85rem;color:var(--muted);font-weight:400;}
+
+/* PRICING PAGE */
+.pricing-header{padding:4rem 5% 2rem;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(14,165,233,0.18),transparent 60%);}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;padding:2rem 5% 4rem;}
+.pricing-card{background:var(--card);border:1px solid rgba(14,165,233,0.12);border-radius:var(--radius);padding:2rem;text-align:center;position:relative;transition:.3s;}
+.pricing-card.popular{border-color:var(--blue);background:linear-gradient(135deg,rgba(14,165,233,0.1),var(--card));}
+.popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-size:.8rem;font-weight:700;padding:.35rem 1.2rem;border-radius:50px;}
+.pricing-card:hover{transform:translateY(-8px);box-shadow:var(--shadow);}
+.pricing-icon{font-size:2.5rem;margin-bottom:1rem;}
+.pricing-card h3{font-size:1.2rem;font-weight:700;margin-bottom:.5rem;}
+.pricing-card .price{font-family:'Bebas Neue',cursive;font-size:3rem;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.pricing-card .price-sub{color:var(--muted);font-size:.85rem;margin-bottom:1.5rem;}
+.pricing-features{list-style:none;text-align:left;margin-bottom:1.8rem;}
+.pricing-features li{display:flex;align-items:center;gap:.6rem;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:.9rem;color:var(--muted);}
+.pricing-features li i{color:var(--green);font-size:.85rem;}
+.pricing-features li.no i{color:#ef4444;}
+.pricing-features li.no{color:rgba(226,234,244,0.4);}
+.pricing-time{display:inline-flex;align-items:center;gap:.4rem;background:rgba(14,165,233,0.1);color:var(--cyan);font-size:.8rem;padding:.3rem .8rem;border-radius:50px;margin-bottom:1.5rem;}
+.subs-section{padding:0 5% 4rem;}
+.subs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2rem;}
+.sub-card{background:var(--card);border:1px solid rgba(14,165,233,0.1);border-radius:var(--radius);padding:1.5rem;text-align:center;transition:.3s;}
+.sub-card:hover{border-color:var(--blue);transform:translateY(-4px);}
+.sub-card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;}
+.sub-card .sub-price{font-family:'Bebas Neue',cursive;font-size:2rem;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sub-card p{color:var(--muted);font-size:.82rem;margin-top:.3rem;}
+
+/* BOOKING PAGE */
+.booking-header{padding:4rem 5% 2rem;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(14,165,233,0.18),transparent 60%);}
+.booking-form-wrap{max-width:700px;margin:0 auto;padding:2rem 5% 5rem;}
+.booking-form{background:var(--card);border:1px solid rgba(14,165,233,0.15);border-radius:var(--radius);padding:2.5rem;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.form-group{display:flex;flex-direction:column;gap:.5rem;}
+.form-group label{font-size:.85rem;font-weight:600;color:var(--cyan);}
+.form-group input, .form-group select, .form-group textarea{background:rgba(255,255,255,0.05);border:1px solid rgba(14,165,233,0.2);border-radius:10px;padding:.75rem 1rem;color:var(--text);font-family:'Outfit',sans-serif;font-size:.95rem;transition:.3s;outline:none;}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus{border-color:var(--blue);background:rgba(14,165,233,0.08);box-shadow:0 0 0 3px rgba(14,165,233,0.1);}
+.form-group select option{background:var(--navy);}
+.form-full{grid-column:1/-1;}
+.form-section-title{grid-column:1/-1;font-family:'Bebas Neue',cursive;font-size:1.3rem;color:var(--cyan);padding-top:1rem;border-top:1px solid rgba(14,165,233,0.1);margin-top:.5rem;}
+.payment-methods{display:flex;gap:.8rem;margin-top:.5rem;}
+.pay-btn{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(14,165,233,0.2);border-radius:10px;padding:.7rem;display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.9rem;cursor:pointer;transition:.3s;color:var(--text);}
+.pay-btn.selected, .pay-btn:hover{border-color:var(--blue);background:rgba(14,165,233,0.12);color:var(--white);}
+.booking-confirm{display:none;text-align:center;padding:3rem 2rem;}
+.confirm-icon{width:80px;height:80px;background:linear-gradient(135deg,var(--green),#34d399);border-radius:50%;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:#fff;}
+.booking-confirm h2{font-family:'Bebas Neue',cursive;font-size:2.5rem;margin-bottom:.5rem;}
+.booking-confirm p{color:var(--muted);}
+
+/* GALLERY PAGE */
+.gallery-header{padding:4rem 5% 2rem;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(14,165,233,0.18),transparent 60%);}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;padding:2rem 5% 5rem;}
+.gallery-item{background:var(--card);border:1px solid rgba(14,165,233,0.1);border-radius:var(--radius);overflow:hidden;transition:.3s;cursor:pointer;}
+.gallery-item:hover{transform:scale(1.03);border-color:var(--blue);box-shadow:var(--shadow);}
+.gallery-mock{height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:3rem;gap:1rem;position:relative;overflow:hidden;}
+.gallery-mock::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(14,165,233,0.15),transparent);}
+.ba-label{display:flex;gap:.5rem;z-index:1;}
+.ba-tag{background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.15);padding:.25rem .7rem;border-radius:50px;font-size:.75rem;font-weight:600;}
+.ba-tag.before{color:#ef4444;border-color:rgba(239,68,68,0.4);}
+.ba-tag.after{color:var(--green);border-color:rgba(16,185,129,0.4);}
+.gallery-caption{padding:1rem;text-align:center;font-size:.9rem;font-weight:600;}
+
+/* REVIEWS PAGE */
+.reviews-header{padding:4rem 5% 2rem;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(14,165,233,0.18),transparent 60%);}
+.overall-rating{display:flex;align-items:center;justify-content:center;gap:3rem;padding:2rem 5%;background:var(--card);border-top:1px solid rgba(14,165,233,0.1);border-bottom:1px solid rgba(14,165,233,0.1);}
+.big-rating{text-align:center;}
+.big-rating .num{font-family:'Bebas Neue',cursive;font-size:5rem;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.big-rating .stars{font-size:1.5rem;margin:.3rem 0;}
+.big-rating p{color:var(--muted);font-size:.85rem;}
+.rating-bars{flex:0 0 300px;}
+.rating-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.5rem;gap:.8rem;}
+.rating-row span{font-size:.85rem;width:20px;text-align:right;flex-shrink:0;}
+.bar-outer{flex:1;height:8px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;}
+.bar-inner{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--cyan));}
+.rating-row .count{font-size:.8rem;color:var(--muted);width:25px;}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;padding:2.5rem 5% 5rem;}
+.review-full-card{background:var(--card);border:1px solid rgba(14,165,233,0.1);border-radius:var(--radius);padding:1.8rem;transition:.3s;}
+.review-full-card:hover{border-color:var(--blue);transform:translateY(-4px);}
+
+/* CONTACT PAGE */
+.contact-header{padding:4rem 5% 2rem;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(14,165,233,0.18),transparent 60%);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;padding:2rem 5% 5rem;align-items:start;}
+.contact-info{display:flex;flex-direction:column;gap:1.2rem;}
+.contact-card{background:var(--card);border:1px solid rgba(14,165,233,0.1);border-radius:var(--radius);padding:1.5rem;display:flex;align-items:flex-start;gap:1rem;transition:.3s;}
+.contact-card:hover{border-color:var(--blue);}
+.contact-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,rgba(14,165,233,0.2),rgba(34,211,238,0.2));display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:1.2rem;flex-shrink:0;}
+.contact-card h4{font-weight:700;margin-bottom:.2rem;}
+.contact-card p, .contact-card a{color:var(--muted);font-size:.9rem;transition:.2s;}
+.contact-card a:hover{color:var(--cyan);}
+.whatsapp-btn{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;padding:1rem 2rem;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;gap:.8rem;font-weight:700;font-size:1.05rem;transition:.3s;border:none;cursor:pointer;width:100%;}
+.whatsapp-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(37,211,102,0.35);}
+.map-mock{background:var(--card);border:1px solid rgba(14,165,233,0.15);border-radius:var(--radius);height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;font-size:3rem;color:var(--blue);}
+.contact-form-card{background:var(--card);border:1px solid rgba(14,165,233,0.12);border-radius:var(--radius);padding:2rem;}
+.contact-form-card h3{font-size:1.3rem;font-weight:700;margin-bottom:1.5rem;}
+
+/* AUTH PAGE */
+.auth-wrap{min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;padding:2rem 5%;background:radial-gradient(ellipse at 50% 30%,rgba(14,165,233,0.15),transparent 60%);}
+.auth-card{background:var(--card);border:1px solid rgba(14,165,233,0.2);border-radius:var(--radius);padding:2.5rem;width:100%;max-width:420px;}
+.auth-logo{text-align:center;font-family:'Bebas Neue',cursive;font-size:2rem;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1.5rem;}
+.auth-tabs{display:flex;background:rgba(255,255,255,0.05);border-radius:10px;margin-bottom:2rem;overflow:hidden;}
+.auth-tab{flex:1;padding:.75rem;text-align:center;cursor:pointer;font-weight:600;font-size:.9rem;transition:.3s;border:none;background:none;color:var(--muted);}
+.auth-tab.active{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;}
+.auth-form{display:none;}
+.auth-form.active{display:flex;flex-direction:column;gap:1rem;}
+.social-login{display:flex;gap:.8rem;margin-top:.5rem;}
+.social-btn{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:.7rem;display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.88rem;cursor:pointer;transition:.3s;color:var(--text);}
+.social-btn:hover{background:rgba(255,255,255,0.1);}
+.auth-divider{text-align:center;color:var(--muted);font-size:.85rem;position:relative;margin:.5rem 0;}
+.auth-divider::before,.auth-divider::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:rgba(255,255,255,0.1);}
+.auth-divider::before{left:0;}
+.auth-divider::after{right:0;}
+.forgot{text-align:right;font-size:.82rem;color:var(--cyan);cursor:pointer;}
+
+/* FOOTER */
+footer{background:var(--navy2);border-top:1px solid rgba(14,165,233,0.12);padding:4rem 5% 2rem;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-brand .logo{font-family:'Bebas Neue',cursive;font-size:2rem;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.7rem;}
+.footer-brand p{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:1.2rem;}
+.social-icons{display:flex;gap:.8rem;}
+.social-icon{width:38px;height:38px;background:rgba(14,165,233,0.12);border:1px solid rgba(14,165,233,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.3s;cursor:pointer;font-size:.9rem;}
+.social-icon:hover{background:var(--blue);color:#fff;transform:translateY(-3px);}
+.footer-links h4{font-weight:700;margin-bottom:1rem;font-size:.95rem;}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.footer-links ul li a{color:var(--muted);font-size:.9rem;transition:.2s;}
+.footer-links ul li a:hover{color:var(--cyan);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem;}
+
+/* MOBILE NAV */
+.mobile-menu{position:fixed;top:70px;left:0;right:0;bottom:0;background:var(--navy);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;transform:translateX(-100%);transition:.4s cubic-bezier(.77,0,.18,1);}
+.mobile-menu.open{transform:translateX(0);}
+.mobile-menu a{font-family:'Bebas Neue',cursive;font-size:2.5rem;letter-spacing:2px;color:var(--muted);transition:.2s;}
+.mobile-menu a:hover{color:var(--white);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about-grid,.contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1.5rem;}
+  .mission-vision{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .footer-grid{grid-template-columns:1fr;}
+  .overall-rating{flex-direction:column;gap:1.5rem;}
+  .rating-bars{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">AquaShine</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+    <li><a href="#" onclick="showPage('services')">Services</a></li>
+    <li><a href="#" onclick="showPage('pricing')">Pricing</a></li>
+    <li><a href="#" onclick="showPage('booking')">Book</a></li>
+    <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
+    <li><a href="#" onclick="showPage('reviews')">Reviews</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('auth')">Login / Sign Up</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home');toggleMenu()">Home</a>
+  <a href="#" onclick="showPage('about');toggleMenu()">About</a>
+  <a href="#" onclick="showPage('services');toggleMenu()">Services</a>
+  <a href="#" onclick="showPage('pricing');toggleMenu()">Pricing</a>
+  <a href="#" onclick="showPage('booking');toggleMenu()">Book</a>
+  <a href="#" onclick="showPage('gallery');toggleMenu()">Gallery</a>
+  <a href="#" onclick="showPage('reviews');toggleMenu()">Reviews</a>
+  <a href="#" onclick="showPage('contact');toggleMenu()">Contact</a>
+  <a href="#" onclick="showPage('auth');toggleMenu()">Login</a>
+</div>
+
+<!-- ============ HOME PAGE ============ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="car-anim"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fa-solid fa-droplet"></i> Eco-Friendly & Professional</div>
+      <h1>MAKE YOUR RIDE<br><span>SHINE BRIGHT</span></h1>
+      <p>Fast, reliable, and eco-friendly vehicle washing at your doorstep. Book in seconds, sparkle in minutes.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('booking')"><i class="fa-solid fa-calendar-check"></i> Book Now</button>
+        <button class="btn-outline" onclick="showPage('services')"><i class="fa-solid fa-circle-play"></i> View Services</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><h3>5000+</h3><p>Happy Customers</p></div>
+        <div class="stat"><h3>10K+</h3><p>Cars Washed</p></div>
+        <div class="stat"><h3>4.9★</h3><p>Average Rating</p></div>
+        <div class="stat"><h3>3 Yr</h3><p>Experience</p></div>
+      </div>
+    </div>
+    <div class="scroll-hint"><i class="fa-solid fa-chevron-down" style="color:var(--muted);font-size:1.2rem;"></i></div>
+  </div>
+
+  <!-- SERVICES STRIP -->
+  <div class="services-strip">
+    <div class="strip-card" onclick="showPage('services')"><i class="fa-solid fa-car-side"></i><h4>Car Wash</h4></div>
+    <div class="strip-card" onclick="showPage('services')"><i class="fa-solid fa-motorcycle"></i><h4>Bike Wash</h4></div>
+    <div class="strip-card" onclick="showPage('services')"><i class="fa-solid fa-couch"></i><h4>Interior Clean</h4></div>
+    <div class="strip-card" onclick="showPage('services')"><i class="fa-solid fa-star"></i><h4>Polishing</h4></div>
+    <div class="strip-card" onclick="showPage('services')"><i class="fa-solid fa-soap"></i><h4>Foam Wash</h4></div>
+    <div class="strip-card" onclick="showPage('services')"><i class="fa-solid fa-shield-halved"></i><h4>Full Detail</h4></div>
+    <div class="strip-card" onclick="showPage('pricing')"><i class="fa-solid fa-rotate"></i><h4>Subscription</h4></div>
+  </div>
+
+  <!-- WHY CHOOSE US -->
+  <section>
+    <div class="section-tag">Why AquaShine</div>
+    <h2 class="section-title">The Smart Choice for<br>Vehicle Care</h2>
+    <div class="features-grid">
+      <div class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-leaf"></i></div><h3>100% Eco-Friendly</h3><p>We use biodegradable cleaning agents and water-efficient systems that protect the environment without compromising on quality.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-user-tie"></i></div><h3>Expert Professionals</h3><p>Our trained and certified staff handle every vehicle with precision, care, and years of experience in auto detailing.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-house"></i></div><h3>Doorstep Service</h3><p>Don't drive to us — we come to you. Schedule at your home, office, or anywhere that's convenient for you.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-wallet"></i></div><h3>Affordable Pricing</h3><p>Transparent pricing with no hidden charges. Get premium-quality washing at prices that make sense for your budget.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-clock"></i></div><h3>Quick Turnaround</h3><p>We value your time. Most washes are completed within 30–60 minutes, getting you back on the road fast.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div><h3>Insured & Trusted</h3><p>Full insurance coverage on every service. Your vehicle is in safe hands with AquaShine, always.</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-bg">
+    <div class="section-tag">Customer Love</div>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <div class="testimonials-grid">
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p>"AquaShine transformed my car! The foam wash left it looking brand new. The team was professional, fast, and so polite. Highly recommend!"</p><div class="reviewer"><div class="avatar">R</div><div class="reviewer-info"><h5>Rahul Mehta</h5><span>Mumbai • Verified Customer</span></div></div></div>
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p>"Booked a full detail for my SUV — absolutely blown away. Every corner was spotless. Worth every rupee. Will definitely book again!"</p><div class="reviewer"><div class="avatar">P</div><div class="reviewer-info"><h5>Priya Sharma</h5><span>Delhi • Verified Customer</span></div></div></div>
+      <div class="review-card reveal"><div class="stars">★★★★☆</div><p>"Very convenient doorstep service. The interior cleaning was excellent. Booking online was super easy. 4 stars only because I wish they had evening slots!"</p><div class="reviewer"><div class="avatar">A</div><div class="reviewer-info"><h5>Arjun Nair</h5><span>Thrissur • Verified Customer</span></div></div></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="section-tag">Get Started Today</div>
+    <h2 class="section-title">Ready for a Spotless Ride?</h2>
+    <p>Join thousands of happy customers who trust AquaShine for their vehicle care needs.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-primary" onclick="showPage('booking')"><i class="fa-solid fa-calendar-check"></i> Book a Wash Now</button>
+      <button class="btn-outline" onclick="showPage('contact')"><i class="fa-solid fa-phone"></i> Call Us</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ ABOUT PAGE ============ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="section-tag">About Us</div>
+    <h1 class="section-title">Redefining Vehicle<br>Cleanliness Since 2022</h1>
+    <p class="section-sub" style="margin:0 auto;">AquaShine was built with one mission: to make professional vehicle cleaning accessible, affordable, and eco-friendly for everyone.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-img-mock">🚗💧<div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(14,165,233,0.1),transparent);border-radius:var(--radius);"></div></div>
+    <div class="about-text">
+      <div class="section-tag">Our Story</div>
+      <h2>Born from a Passion for Clean Rides</h2>
+      <p>AquaShine started in 2022 when our founder noticed that quality vehicle washing was either too expensive or too inconvenient. We set out to change that — bringing pro-grade cleaning to your doorstep at fair prices.</p>
+      <p>Today, with a fleet of trained specialists and eco-certified equipment, we serve thousands of customers across Kerala and expanding fast. Every wash we do reflects our commitment to quality and care.</p>
+      <ul class="about-list">
+        <li><i class="fa-solid fa-check-circle"></i> 3+ years of professional experience</li>
+        <li><i class="fa-solid fa-check-circle"></i> 10,000+ vehicles cleaned</li>
+        <li><i class="fa-solid fa-check-circle"></i> Eco-certified cleaning products</li>
+        <li><i class="fa-solid fa-check-circle"></i> Fully insured operations</li>
+        <li><i class="fa-solid fa-check-circle"></i> 24/7 online booking</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mission-vision">
+    <div class="mv-card reveal"><h3><i class="fa-solid fa-bullseye"></i> Our Mission</h3><p>To provide exceptional, eco-friendly vehicle cleaning services that customers can rely on, delivered with speed, professionalism, and a smile — right at their doorstep.</p></div>
+    <div class="mv-card reveal"><h3><i class="fa-solid fa-eye"></i> Our Vision</h3><p>To be Kerala's most trusted vehicle care brand — expanding across India with a model that's sustainable, technology-driven, and deeply customer-centric.</p></div>
+  </div>
+  <div class="team-section">
+    <div class="section-tag">The Team</div>
+    <h2 class="section-title">People Behind the Shine</h2>
+    <div class="team-grid">
+      <div class="team-card reveal"><div class="team-avatar">A</div><h4>Arun Kumar</h4><p>Founder & CEO</p></div>
+      <div class="team-card reveal"><div class="team-avatar">S</div><h4>Sneha Pillai</h4><p>Operations Head</p></div>
+      <div class="team-card reveal"><div class="team-avatar">M</div><h4>Mohammed Ali</h4><p>Lead Detailer</p></div>
+      <div class="team-card reveal"><div class="team-avatar">D</div><h4>Divya Nair</h4><p>Customer Relations</p></div>
+    </div>
+  </div>
+  <div class="cta-section">
+    <h2 class="section-title">Want to Work With Us?</h2>
+    <p>We're always looking for passionate people to join the AquaShine family.</p>
+    <button class="btn-primary" onclick="showPage('contact')"><i class="fa-solid fa-envelope"></i> Get In Touch</button>
+  </div>
+</div>
+
+<!-- ============ SERVICES PAGE ============ -->
+<div id="page-services" class="page">
+  <div class="services-header">
+    <div class="section-tag">Our Services</div>
+    <h1 class="section-title">Everything Your Vehicle Needs</h1>
+    <p class="section-sub" style="margin:0 auto;">From a quick rinse to a full detail — choose the service that suits you best.</p>
+  </div>
+  <div class="services-full-grid">
+    <div class="service-full-card reveal">
+      <div class="service-img">🚗<span class="service-badge">Popular</span></div>
+      <div class="service-body">
+        <h3>Car Washing</h3>
+        <p>Complete exterior wash with premium soap, rinse, and drying. Leaves your car spotless and streak-free.</p>
+        <div class="service-meta">
+          <div class="meta-tag"><i class="fa-regular fa-clock"></i> 30 min</div>
+          <div class="meta-tag"><i class="fa-solid fa-leaf"></i> Eco-Safe</div>
+        </div>
+        <div class="service-price">₹299 <span>/ wash</span></div>
+        <button class="btn-primary" style="width:100%;" onclick="showPage('booking')"><i class="fa-solid fa-calendar-check"></i> Book Now</button>
+      </div>
+    </div>
+    <div class="service-full-card reveal">
+      <div class="service-img">🏍️</div>
+      <div class="service-body">
+        <h3>Bike Washing</h3>
+        <p>Detailed two-wheeler cleaning including tyres, chain area, and full bodywork wash and shine.</p>
+        <div class="service-meta">
+          <div class="meta-tag"><i class="fa-regular fa-clock"></i> 20 min</div>
+          <div class="meta-tag"><i class="fa-solid fa-leaf"></i> Eco-Safe</div>
+        </div>
+        <div class="service-price">₹149 <span>/ wash</span></div>
+        <button class="btn-primary" style="width:100%;" onclick="showPage('booking')"><i class="fa-solid fa-calendar-check"></i> Book Now</button>
+      </div>
+    </div>
+    <div class="service-full-card reveal">
+      <div class="service-img">🪑</div>
+      <div class="service-body">
+        <h3>Interior Cleaning</h3>
+        <p>Deep vacuum, dashboard wipe, seat cleaning, and odour removal for a fresh and hygienic cabin.</p>
+        <div class="service-meta">
+          <div class="meta-tag"><i class="fa-regular fa-clock"></i> 45 min</div>
+          <div class="meta-tag"><i class="fa-solid fa-star"></i> Deep Clean</div>
+        </div>
+        <div class="service-price">₹499 <span>/ session</span></div>
+        <button class="btn-primary" style="width:100%;" onclick="showPage('booking')"><i class="fa-solid fa-calendar-check"></i> Book Now</button>
+      </div>
+    </div>
+    <div class="service-full-card reveal">
+      <div class="service-img">✨<span class="service-badge">Premium</span></div>
+      <div class="service-body">
+        <h3>Exterior Polishing</h3>
+        <p>Machine polish and hand wax to restore shine, remove swirl marks, and protect paint from UV damage.</p>
+        <div class="service-meta">
+          <div class="meta-tag"><i class="fa-regular fa-clock"></i> 60 min</div>
+          <div class="meta-tag"><i class="fa-solid fa-shield-halved"></i> UV Guard</div>
+        </div>
+        <div class="service-price">₹799 <span>/ session</span></div>
+        <button class="btn-primary" style="width:100%;" onclick="showPage('booking')"><i class="fa-solid fa-calendar-check"></i> Book Now</button>
+      </div>
+    </div>
+    <div class="service-full-card reveal">
+      <div class="service-img">🫧</div>
+      <div class="service-body">
+        <h3>Foam Wash</h3>
+        <p>High-pressure foam cannon wash that penetrates dirt and grime for a thorough, scratch-free clean.</p>
+        <div class="service-meta">
+          <div class="meta-tag"><i class="fa-regular fa-clock"></i> 35 min</div>
+          <div class="meta-tag"><i class="fa-solid fa-droplet"></i> Foam Tech</div>
+        </div>
+        <div class="service-price">₹399 <span>/ wash</span></div>
+        <button class="btn-primary" style="width:100%;" onclick="showPage('booking')"><i class="fa-solid fa-calendar-check"></i> Book Now</button>
+      </div>
+    </div>
+    <div class="service-full-card reveal">
+      <div class="service-img">🏆<span class="service-badge">Best Value</span></div>
+      <div class="service-body">
+        <h3>Full Vehicle Detailing</h3>
+        <p>The complete package — exterior wash, foam, polish, interior deep clean, tyre shine, and engine bay clean.</p>
+        <div class="service-meta">
+          <div class="meta-tag"><i class="fa-regular fa-clock"></i> 2–3 hrs</div>
+          <div class="meta-tag"><i class="fa-solid fa-crown"></i> All-in-One</div>
+        </div>
+        <div class="service-price">₹1499 <span>/ session</span></div>
+        <button class="btn-primary" style="width:100%;" onclick="showPage('booking')"><i class="fa-solid fa-calendar-check"></i> Book Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PRICING PAGE ============ -->
+<div id="page-pricing" class="page">
+  <div class="pricing-header">
+    <div class="section-tag">Pricing Plans</div>
+    <h1 class="section-title">Simple, Transparent Pricing</h1>
+    <p class="section-sub" style="margin:0 auto;">No hidden charges. Pick the plan that suits your vehicle and budget.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <div class="pricing-icon">🚿</div>
+      <h3>Basic Wash</h3>
+      <div class="price">₹299</div>
+      <div class="price-sub">per wash</div>
+      <div class="pricing-time"><i class="fa-regular fa-clock"></i> ~30 minutes</div>
+      <ul class="pricing-features">
+        <li><i class="fa-solid fa-check"></i> Exterior water wash</li>
+        <li><i class="fa-solid fa-check"></i> Soap & rinse</li>
+        <li><i class="fa-solid fa-check"></i> Hand dry</li>
+        <li><i class="fa-solid fa-check"></i> Tyre rinse</li>
+        <li class="no"><i class="fa-solid fa-xmark"></i> Interior cleaning</li>
+        <li class="no"><i class="fa-solid fa-xmark"></i> Polish / wax</li>
+      </ul>
+      <button class="btn-outline" style="width:100%;" onclick="showPage('booking')">Book Basic</button>
+    </div>
+    <div class="pricing-card popular reveal">
+      <div class="popular-badge">⭐ Most Popular</div>
+      <div class="pricing-icon">✨</div>
+      <h3>Premium Wash</h3>
+      <div class="price">₹699</div>
+      <div class="price-sub">per wash</div>
+      <div class="pricing-time"><i class="fa-regular fa-clock"></i> ~60 minutes</div>
+      <ul class="pricing-features">
+        <li><i class="fa-solid fa-check"></i> Foam cannon wash</li>
+        <li><i class="fa-solid fa-check"></i> Exterior polish & wax</li>
+        <li><i class="fa-solid fa-check"></i> Tyre shine</li>
+        <li><i class="fa-solid fa-check"></i> Window cleaning</li>
+        <li><i class="fa-solid fa-check"></i> Dashboard wipe</li>
+        <li class="no"><i class="fa-solid fa-xmark"></i> Deep interior clean</li>
+      </ul>
+      <button class="btn-primary" style="width:100%;" onclick="showPage('booking')">Book Premium</button>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="pricing-icon">🪑</div>
+      <h3>Interior Clean</h3>
+      <div class="price">₹499</div>
+      <div class="price-sub">per session</div>
+      <div class="pricing-time"><i class="fa-regular fa-clock"></i> ~45 minutes</div>
+      <ul class="pricing-features">
+        <li><i class="fa-solid fa-check"></i> Deep vacuum</li>
+        <li><i class="fa-solid fa-check"></i> Seat shampoo</li>
+        <li><i class="fa-solid fa-check"></i> Dashboard clean</li>
+        <li><i class="fa-solid fa-check"></i> Odour treatment</li>
+        <li><i class="fa-solid fa-check"></i> Floor mat cleaning</li>
+        <li class="no"><i class="fa-solid fa-xmark"></i> Exterior wash</li>
+      </ul>
+      <button class="btn-outline" style="width:100%;" onclick="showPage('booking')">Book Interior</button>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="pricing-icon">🏆</div>
+      <h3>Full Detailing</h3>
+      <div class="price">₹1499</div>
+      <div class="price-sub">per session</div>
+      <div class="pricing-time"><i class="fa-regular fa-clock"></i> ~2–3 hours</div>
+      <ul class="pricing-features">
+        <li><i class="fa-solid fa-check"></i> Complete exterior wash</li>
+        <li><i class="fa-solid fa-check"></i> Machine polish</li>
+        <li><i class="fa-solid fa-check"></i> Full interior detailing</li>
+        <li><i class="fa-solid fa-check"></i> Engine bay clean</li>
+        <li><i class="fa-solid fa-check"></i> Ceramic coat option</li>
+        <li><i class="fa-solid fa-check"></i> Priority scheduling</li>
+      </ul>
+      <button class="btn-primary" style="width:100%;" onclick="showPage('booking')">Book Detailing</button>
+    </div>
+  </div>
+
+  <!-- SUBSCRIPTIONS -->
+  <div class="subs-section">
+    <div class="section-tag">Subscription Plans</div>
+    <h2 class="section-title">Save More, Shine More</h2>
+    <p class="section-sub">Subscribe and never worry about booking again.</p>
+    <div class="subs-grid">
+      <div class="sub-card reveal"><h4>Weekly Plan</h4><div class="sub-price">₹999<span style="font-size:1rem;color:var(--muted);font-family:'Outfit'"> /mo</span></div><p>4 Basic Washes per month · Every Sunday</p><button class="btn-outline" style="margin-top:1rem;width:100%;font-size:.85rem;" onclick="showPage('booking')">Subscribe</button></div>
+      <div class="sub-card reveal" style="border-color:var(--blue);"><h4>Bi-Weekly Plan</h4><div class="sub-price">₹1499<span style="font-size:1rem;color:var(--muted);font-family:'Outfit'"> /mo</span></div><p>2 Premium Washes · Every 2 weeks</p><button class="btn-primary" style="margin-top:1rem;width:100%;font-size:.85rem;" onclick="showPage('booking')">Subscribe</button></div>
+      <div class="sub-card reveal"><h4>Monthly Detail</h4><div class="sub-price">₹1299<span style="font-size:1rem;color:var(--muted);font-family:'Outfit'"> /mo</span></div><p>1 Full Detailing session per month</p><button class="btn-outline" style="margin-top:1rem;width:100%;font-size:.85rem;" onclick="showPage('booking')">Subscribe</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BOOKING PAGE ============ -->
+<div id="page-booking" class="page">
+  <div class="booking-header">
+    <div class="section-tag">Online Booking</div>
+    <h1 class="section-title">Book Your Wash</h1>
+    <p class="section-sub" style="margin:0 auto;">Fill in the form below and we'll confirm your booking via SMS & email.</p>
+  </div>
+  <div class="booking-form-wrap">
+    <div class="booking-form" id="bookingFormContainer">
+      <div class="form-grid">
+        <div class="form-section-title">Personal Details</div>
+        <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name"></div>
+        <div class="form-group"><label>Phone Number *</label><input type="tel" placeholder="+91 98765 43210"></div>
+        <div class="form-group form-full"><label>Email Address *</label><input type="email" placeholder="your@email.com"></div>
+
+        <div class="form-section-title">Vehicle Details</div>
+        <div class="form-group"><label>Vehicle Type *</label>
+          <select><option value="">Select type</option><option>Car</option><option>Bike / Scooter</option><option>SUV</option><option>Truck / Van</option></select>
+        </div>
+        <div class="form-group"><label>Vehicle Model *</label><input type="text" placeholder="e.g. Honda City, Royal Enfield"></div>
+        <div class="form-group form-full"><label>Number Plate (optional)</label><input type="text" placeholder="KL 10 AB 1234"></div>
+
+        <div class="form-section-title">Service & Schedule</div>
+        <div class="form-group form-full"><label>Select Service *</label>
+          <select><option value="">Choose a service</option><option>Basic Wash – ₹299</option><option>Premium Wash – ₹699</option><option>Interior Cleaning – ₹499</option><option>Exterior Polishing – ₹799</option><option>Foam Wash – ₹399</option><option>Full Detailing – ₹1499</option><option>Weekly Subscription – ₹999/mo</option></select>
+        </div>
+        <div class="form-group"><label>Preferred Date *</label><input type="date"></div>
+        <div class="form-group"><label>Preferred Time *</label>
+          <select><option value="">Select time</option><option>8:00 AM – 9:00 AM</option><option>9:00 AM – 10:00 AM</option><option>10:00 AM – 11:00 AM</option><option>11:00 AM – 12:00 PM</option><option>12:00 PM – 1:00 PM</option><option>2:00 PM – 3:00 PM</option><option>3:00 PM – 4:00 PM</option><option>4:00 PM – 5:00 PM</option></select>
+        </div>
+        <div class="form-group form-full"><label>Doorstep Address *</label><textarea rows="3" placeholder="Full address where we should come to wash your vehicle"></textarea></div>
+
+        <div class="form-section-title">Payment Method</div>
+        <div class="form-group form-full">
+          <div class="payment-methods">
+            <div class="pay-btn selected" onclick="selectPay(this)"><i class="fa-solid fa-mobile-screen"></i> UPI</div>
+            <div class="pay-btn" onclick="selectPay(this)"><i class="fa-solid fa-credit-card"></i> Card</div>
+            <div class="pay-btn" onclick="selectPay(this)"><i class="fa-solid fa-money-bills"></i> Cash</div>
+            <div class="pay-btn" onclick="selectPay(this)"><i class="fa-brands fa-google-pay"></i> GPay</div>
+          </div>
+        </div>
+        <div class="form-group form-full">
+          <button class="btn-primary" style="width:100%;justify-content:center;font-size:1.05rem;padding:1rem;" onclick="submitBooking()">
+            <i class="fa-solid fa-check-circle"></i> Confirm Booking
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="booking-confirm" id="bookingConfirm">
+      <div class="confirm-icon">✓</div>
+      <h2>Booking Confirmed!</h2>
+      <p style="margin-bottom:1rem;">Your wash has been booked successfully. You'll receive an SMS & email confirmation shortly.</p>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:2rem;">Booking ID: <strong style="color:var(--cyan);">#AS-2024-0892</strong></p>
+      <button class="btn-primary" onclick="resetBooking()"><i class="fa-solid fa-plus"></i> Book Another</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GALLERY PAGE ============ -->
+<div id="page-gallery" class="page">
+  <div class="gallery-header">
+    <div class="section-tag">Gallery</div>
+    <h1 class="section-title">Before & After Magic</h1>
+    <p class="section-sub" style="margin:0 auto;">See the AquaShine difference — real results from real customers.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal"><div class="gallery-mock" style="background:linear-gradient(135deg,#1a3a5c,#0d1f3c);">🚗<div class="ba-label"><span class="ba-tag before">Before</span><span class="ba-tag after">After</span></div></div><div class="gallery-caption">Sedan Full Wash – Mumbai</div></div>
+    <div class="gallery-item reveal"><div class="gallery-mock" style="background:linear-gradient(135deg,#1a2a3c,#0a1628);">🏍️<div class="ba-label"><span class="ba-tag before">Before</span><span class="ba-tag after">After</span></div></div><div class="gallery-caption">Royal Enfield Foam Wash</div></div>
+    <div class="gallery-item reveal"><div class="gallery-mock" style="background:linear-gradient(135deg,#162840,#0f1f30);">🚙<div class="ba-label"><span class="ba-tag before">Before</span><span class="ba-tag after">After</span></div></div><div class="gallery-caption">SUV Full Detailing</div></div>
+    <div class="gallery-item reveal"><div class="gallery-mock" style="background:linear-gradient(135deg,#1c3050,#0d1e35);">🪑<div class="ba-label"><span class="ba-tag before">Before</span><span class="ba-tag after">After</span></div></div><div class="gallery-caption">Interior Deep Clean</div></div>
+    <div class="gallery-item reveal"><div class="gallery-mock" style="background:linear-gradient(135deg,#12253c,#08192c);">✨<div class="ba-label"><span class="ba-tag before">Before</span><span class="ba-tag after">After</span></div></div><div class="gallery-caption">Paint Polish – Hatchback</div></div>
+    <div class="gallery-item reveal"><div class="gallery-mock" style="background:linear-gradient(135deg,#1a3048,#0c1e30);">🫧<div class="ba-label"><span class="ba-tag before">Before</span><span class="ba-tag after">After</span></div></div><div class="gallery-caption">Foam Wash – White SUV</div></div>
+    <div class="gallery-item reveal"><div class="gallery-mock" style="background:linear-gradient(135deg,#15283f,#0a1a28);">🏆<div class="ba-label"><span class="ba-tag before">Before</span><span class="ba-tag after">After</span></div></div><div class="gallery-caption">Premium Full Detail</div></div>
+    <div class="gallery-item reveal"><div class="gallery-mock" style="background:linear-gradient(135deg,#1d3555,#102038);">🚐<div class="ba-label"><span class="ba-tag before">Before</span><span class="ba-tag after">After</span></div></div><div class="gallery-caption">Van Exterior & Interior</div></div>
+  </div>
+</div>
+
+<!-- ============ REVIEWS PAGE ============ -->
+<div id="page-reviews" class="page">
+  <div class="reviews-header">
+    <div class="section-tag">Customer Reviews</div>
+    <h1 class="section-title">What People Are Saying</h1>
+    <p class="section-sub" style="margin:0 auto;">Real reviews from real AquaShine customers across Kerala.</p>
+  </div>
+  <div class="overall-rating">
+    <div class="big-rating">
+      <div class="num">4.9</div>
+      <div class="stars">★★★★★</div>
+      <p>Based on 843 reviews</p>
+    </div>
+    <div class="rating-bars">
+      <div class="rating-row"><span>5</span><div class="bar-outer"><div class="bar-inner" style="width:90%"></div></div><span class="count">761</span></div>
+      <div class="rating-row"><span>4</span><div class="bar-outer"><div class="bar-inner" style="width:7%"></div></div><span class="count">59</span></div>
+      <div class="rating-row"><span>3</span><div class="bar-outer"><div class="bar-inner" style="width:2%"></div></div><span class="count">17</span></div>
+      <div class="rating-row"><span>2</span><div class="bar-outer"><div class="bar-inner" style="width:1%"></div></div><span class="count">5</span></div>
+      <div class="rating-row"><span>1</span><div class="bar-outer"><div class="bar-inner" style="width:0.5%"></div></div><span class="count">1</span></div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-full-card reveal"><div class="stars">★★★★★</div><p>"Absolutely brilliant service! Booked a full detailing for my Fortuner and the team arrived on time, was super professional, and the car looks brand new. The ceramic coat option is totally worth it!"</p><div class="reviewer"><div class="avatar">R</div><div class="reviewer-info"><h5>Rahul Mehta</h5><span>Thrissur · Full Detailing</span></div></div></div>
+    <div class="review-full-card reveal"><div class="stars">★★★★★</div><p>"Loved the doorstep service! They came to my apartment, and I didn't even have to step out. The foam wash left my white car sparkling. Will be subscribing to the monthly plan for sure!"</p><div class="reviewer"><div class="avatar">P</div><div class="reviewer-info"><h5>Priya Sharma</h5><span>Kochi · Foam Wash</span></div></div></div>
+    <div class="review-full-card reveal"><div class="stars">★★★★☆</div><p>"Great interior cleaning service. My car smelt fresh after months. Minor issue with scheduling but they compensated with a free dashboard wax. Good customer service overall!"</p><div class="reviewer"><div class="avatar">A</div><div class="reviewer-info"><h5>Arjun Nair</h5><span>Kozhikode · Interior Clean</span></div></div></div>
+    <div class="review-full-card reveal"><div class="stars">★★★★★</div><p>"Switched from my old local car wash to AquaShine and the difference is night and day. The premium wash is excellent value for money. Highly recommended to anyone in Thrissur!"</p><div class="reviewer"><div class="avatar">D</div><div class="reviewer-info"><h5>Divya Krishnan</h5><span>Thrissur · Premium Wash</span></div></div></div>
+    <div class="review-full-card reveal"><div class="stars">★★★★★</div><p>"My Royal Enfield looks amazing after the bike wash. The attention to detail — even cleaning the chain area and exhausts — was impressive. Definitely coming back!"</p><div class="reviewer"><div class="avatar">V</div><div class="reviewer-info"><h5>Vivek Raj</h5><span>Palakkad · Bike Wash</span></div></div></div>
+    <div class="review-full-card reveal"><div class="stars">★★★★★</div><p>"Booking online was so easy! Selected my service, chose a time slot, and they showed up right on time. The Basic Wash is perfect for weekly maintenance. Great team!"</p><div class="reviewer"><div class="avatar">S</div><div class="reviewer-info"><h5>Sneha Pillai</h5><span>Thrissur · Basic Wash</span></div></div></div>
+  </div>
+</div>
+
+<!-- ============ CONTACT PAGE ============ -->
+<div id="page-contact" class="page">
+  <div class="contact-header">
+    <div class="section-tag">Contact Us</div>
+    <h1 class="section-title">Let's Talk</h1>
+    <p class="section-sub" style="margin:0 auto;">Reach us through any of the channels below. We're here to help!</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-card"><div class="contact-icon"><i class="fa-solid fa-phone"></i></div><div><h4>Phone</h4><a href="tel:+919876543210">+91 98765 43210</a></div></div>
+      <div class="contact-card"><div class="contact-icon"><i class="fa-solid fa-envelope"></i></div><div><h4>Email</h4><a href="mailto:hello@aquashine.in">hello@aquashine.in</a></div></div>
+      <div class="contact-card"><div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div><div><h4>Address</h4><p>12, Round South, Thrissur, Kerala 680001</p></div></div>
+      <div class="contact-card"><div class="contact-icon"><i class="fa-regular fa-clock"></i></div><div><h4>Working Hours</h4><p>Mon–Sat: 8 AM – 7 PM<br>Sunday: 8 AM – 2 PM</p></div></div>
+      <div class="map-mock"><i class="fa-solid fa-map-location-dot"></i><p style="font-size:.9rem;color:var(--muted);">Thrissur, Kerala</p></div>
+      <button class="whatsapp-btn" onclick="alert('Opening WhatsApp...')"><i class="fa-brands fa-whatsapp" style="font-size:1.3rem;"></i> Chat on WhatsApp</button>
+    </div>
+    <div class="contact-form-card">
+      <h3>Send Us a Message</h3>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name"></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"></div>
+        <div class="form-group"><label>Subject</label><input type="text" placeholder="How can we help?"></div>
+        <div class="form-group"><label>Message</label><textarea rows="5" placeholder="Write your message here..."></textarea></div>
+        <button class="btn-primary" style="justify-content:center;" onclick="alert('Message sent! We\'ll get back to you soon.')"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AUTH PAGE ============ -->
+<div id="page-auth" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">AquaShine</div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuth('login')">Login</button>
+        <button class="auth-tab" onclick="switchAuth('signup')">Sign Up</button>
+      </div>
+      <!-- LOGIN -->
+      <div class="auth-form active" id="loginForm">
+        <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+        <div class="forgot">Forgot password?</div>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="alert('Logged in successfully!')"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+        <div class="auth-divider">or continue with</div>
+        <div class="social-login">
+          <button class="social-btn"><i class="fa-brands fa-google"></i> Google</button>
+          <button class="social-btn"><i class="fa-brands fa-facebook"></i> Facebook</button>
+        </div>
+      </div>
+      <!-- SIGNUP -->
+      <div class="auth-form" id="signupForm">
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="Create password"></div>
+        <div class="form-group"><label>Confirm Password</label><input type="password" placeholder="Repeat password"></div>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="alert('Account created! Welcome to AquaShine.')"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+        <div class="auth-divider">or sign up with</div>
+        <div class="social-login">
+          <button class="social-btn"><i class="fa-brands fa-google"></i> Google</button>
+          <button class="social-btn"><i class="fa-brands fa-facebook"></i> Facebook</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">AquaShine</div>
+      <p>Kerala's most trusted vehicle washing service. Professional, eco-friendly, and always at your doorstep.</p>
+      <div class="social-icons">
+        <div class="social-icon"><i class="fa-brands fa-instagram"></i></div>
+        <div class="social-icon"><i class="fa-brands fa-facebook"></i></div>
+        <div class="social-icon"><i class="fa-brands fa-youtube"></i></div>
+        <div class="social-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <div class="social-icon"><i class="fa-brands fa-x-twitter"></i></div>
+      </div>
+    </div>
+    <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('services')">Services</a></li><li><a href="#" onclick="showPage('gallery')">Gallery</a></li></ul></div>
+    <div class="footer-links"><h4>Services</h4><ul><li><a href="#" onclick="showPage('booking')">Car Washing</a></li><li><a href="#" onclick="showPage('booking')">Bike Washing</a></li><li><a href="#" onclick="showPage('booking')">Interior Clean</a></li><li><a href="#" onclick="showPage('booking')">Full Detailing</a></li></ul></div>
+    <div class="footer-links"><h4>Contact</h4><ul><li><a href="tel:+919876543210">+91 98765 43210</a></li><li><a href="mailto:hello@aquashine.in">hello@aquashine.in</a></li><li><a href="#">Thrissur, Kerala</a></li><li><a href="#" onclick="showPage('contact')">Get Directions</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 AquaShine. All rights reserved.</span>
+    <span>Made with 💙 in Kerala</span>
+  </div>
+</footer>
+
+<script>
+// PAGE NAVIGATION
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  setTimeout(revealElements, 100);
+}
+
+// MOBILE MENU
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// AUTH TABS
+function switchAuth(type) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  if(type === 'login') {
+    document.querySelectorAll('.auth-tab')[0].classList.add('active');
+    document.getElementById('loginForm').classList.add('active');
+  } else {
+    document.querySelectorAll('.auth-tab')[1].classList.add('active');
+    document.getElementById('signupForm').classList.add('active');
+  }
+}
+
+// PAYMENT SELECT
+function selectPay(el) {
+  document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// BOOKING SUBMIT
+function submitBooking() {
+  document.getElementById('bookingFormContainer').style.display = 'none';
+  document.getElementById('bookingConfirm').style.display = 'block';
+}
+function resetBooking() {
+  document.getElementById('bookingFormContainer').style.display = 'block';
+  document.getElementById('bookingConfirm').style.display = 'none';
+}
+
+// SCROLL REVEAL
+function revealElements() {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 60) el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll', revealElements);
+revealElements();
+
+// NAVBAR SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// HERO PARTICLES
+function createParticles() {
+  const container = document.getElementById('particles');
+  if(!container) return;
+  for(let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 6 + 3;
+    const colors = ['rgba(14,165,233,0.6)','rgba(34,211,238,0.5)','rgba(255,255,255,0.3)'];
+    Object.assign(p.style, {
+      width: size + 'px', height: size + 'px',
+      left: Math.random() * 100 + '%',
+      background: colors[Math.floor(Math.random() * colors.length)],
+      animationDuration: (Math.random() * 12 + 8) + 's',
+      animationDelay: (Math.random() * 10) + 's',
+      opacity: '0',
+    });
+    container.appendChild(p);
+  }
+}
+createParticles();
+
+// Set min date for booking
+const dateInputs = document.querySelectorAll('input[type="date"]');
+const today = new Date().toISOString().split('T')[0];
+dateInputs.forEach(d => d.min = today);
+</script>
+</body>
+</html>
